@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amphi Bookings</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://script.google.com/macros/s/AKfycbwgzQescMN0Sthu70IbuuyGI0LadLRgqqi0XMR35nWYF8OXRsZux79lM6GqnlSNE7lH/exec"></script>
+
+  <!-- Icons (optional) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+</head>
+<body class="bg-slate-950 min-h-screen flex items-center justify-center px-4">
+  <div
+    class="w-full max-w-3xl bg-slate-900/80 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden backdrop-blur"
+  >
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 p-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="bg-white/10 rounded-2xl p-3">
+            <i class="fa-solid fa-mountain-sun text-white text-2xl"></i>
+          </div>
+          <div>
+            <h1 class="text-white text-2xl font-semibold tracking-wide">
+              Amphi Experiences
+            </h1>
+            <p class="text-emerald-100 text-sm">
+              Booking dashboard • powered by Google Sheets
+            </p>
+          </div>
+        </div>
+        <span
+          class="px-3 py-1 bg-black/20 rounded-full text-xs text-white uppercase tracking-widest"
+          >LIVE</span
+        >
+      </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="p-6 md:p-8 space-y-6">
+      <form id="bookingForm" class="space-y-5">
+        <!-- Row 1: Name + Phone -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-slate-200 text-sm mb-1">Your Name</label>
+            <div class="relative">
+              <input
+                type="text"
+                name="name"
+                required
+                class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 pl-10 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                placeholder="Amphi Trekking"
+              />
+              <i
+                class="fa-regular fa-user absolute left-3 top-3.5 text-slate-500"
+              ></i>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-200 text-sm mb-1">Phone Number</label>
+            <div class="relative">
+              <input
+                type="tel"
+                name="phone"
+                required
+                class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 pl-10 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                placeholder="8086465300"
+              />
+              <i
+                class="fa-solid fa-phone absolute left-3 top-3.5 text-slate-500"
+              ></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Age + Tourists -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-slate-200 text-sm mb-1">Age</label>
+            <div class="relative">
+              <input
+                type="number"
+                name="age"
+                min="1"
+                required
+                class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 pl-10 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                placeholder="21"
+              />
+              <i
+                class="fa-regular fa-calendar absolute left-3 top-3.5 text-slate-500"
+              ></i>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-200 text-sm mb-1"
+              >Number of Tourists</label
+            >
+            <div class="relative">
+              <input
+                type="number"
+                name="tourists"
+                min="1"
+                required
+                class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 pl-10 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                placeholder="6"
+              />
+              <i
+                class="fa-solid fa-users absolute left-3 top-3.5 text-slate-500"
+              ></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Nationality + Email -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-slate-200 text-sm mb-1">Nationality</label>
+            <input
+              type="text"
+              name="nationality"
+              required
+              class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+              placeholder="Indian"
+            />
+          </div>
+
+          <div>
+            <label class="block text-slate-200 text-sm mb-1">Email ID</label>
+            <input
+              type="email"
+              name="email"
+              required
+              class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+              placeholder="example@email.com"
+            />
+          </div>
+        </div>
+
+        <!-- Row 4: Program + Program Date -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-slate-200 text-sm mb-1">Program</label>
+            <select
+              name="program"
+              required
+              class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+            >
+              <option value="">Select program</option>
+              <option value="AMPHI TREKKING">AMPHI TREKKING</option>
+              <option value="CLIMATE WALK">CLIMATE WALK</option>
+              <!-- add more if needed -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-slate-200 text-sm mb-1">Program Date</label>
+            <input
+              type="date"
+              name="programDate"
+              required
+              class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+            />
+          </div>
+        </div>
+
+        <!-- Row 5: Payment Details + Payment Date -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-slate-200 text-sm mb-1"
+              >Payment Details</label
+            >
+            <input
+              type="text"
+              name="paymentDetails"
+              required
+              class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+              placeholder="Amount or Transaction ID"
+            />
+          </div>
+
+          <div>
+            <label class="block text-slate-200 text-sm mb-1">Payment Date</label>
+            <input
+              type="datetime-local"
+              name="paymentDate"
+              required
+              class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+            />
+          </div>
+        </div>
+
+        <!-- Submit button -->
+        <button
+          type="submit"
+          id="submitBtn"
+          class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-semibold py-3 rounded-2xl shadow-lg hover:shadow-emerald-500/40 hover:scale-[1.01] transition transform"
+        >
+          <span>Save Booking</span>
+          <i class="fa-solid fa-arrow-right-long"></i>
+        </button>
+      </form>
+
+      <!-- Status messages -->
+      <div id="successMsg" class="hidden text-emerald-400 text-sm mt-2">
+        Booking saved to Google Sheets ✔
+      </div>
+      <div id="errorMsg" class="hidden text-rose-400 text-sm mt-2">
+        Something went wrong. Please try again.
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/80 text-xs text-slate-500 flex justify-between">
+      <span>Amphi internal tool</span>
+      <span>Data stored in secure Google Sheet</span>
+    </div>
+  </div>
+
+  <script>
+    const scriptURL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+    const form = document.getElementById('bookingForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successMsg = document.getElementById('successMsg');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-70');
+      submitBtn.innerHTML =
+        '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Saving...</span>';
+
+      const formData = new FormData(form);
+      const payload = {
+        name: formData.get('name'),
+        phone: formData.get('phone'),
+        age: formData.get('age'),
+        tourists: formData.get('tourists'),
+        nationality: formData.get('nationality'),
+        email: formData.get('email'),
+        program: formData.get('program'),
+        programDate: formData.get('programDate'),
+        paymentDetails: formData.get('paymentDetails'),
+        paymentDate: formData.get('paymentDate'),
+      };
+
+      try {
+        const res = await fetch(scriptURL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json();
+
+        if (data.status === 'success') {
+          successMsg.textContent = `Booking #${data.bookingId} saved successfully.`;
+          successMsg.classList.remove('hidden');
+          form.reset();
+        } else {
+          errorMsg.textContent = 'Error: ' + (data.message || 'Unknown error');
+          errorMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorMsg.textContent = 'Network error. Please try again.';
+        errorMsg.classList.remove('hidden');
+        console.error(err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-70');
+        submitBtn.innerHTML =
+          '<span>Save Booking</span><i class="fa-solid fa-arrow-right-long"></i>';
+      }
+    });
+  </script>
+</body>
+</html>
